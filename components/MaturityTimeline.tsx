@@ -24,7 +24,8 @@ export default function MaturityTimeline() {
   const buckets = days.map((d) => ({ date: format(d, 'MM-dd'), count: 0 }));
 
   for (const p of data.pools) {
-    const d = startOfDay(new Date(p.maturity));
+    if (p.maturity == null) continue;
+    const d = startOfDay(new Date(p.maturity as any));
     const idx = days.findIndex((x) => x.getTime() === d.getTime());
     if (idx >= 0 && idx < buckets.length) buckets[idx].count += 1;
   }

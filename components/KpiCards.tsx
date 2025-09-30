@@ -31,7 +31,8 @@ export default function KpiCards() {
   const totalTvl = pools.reduce((acc, p) => acc + (p.tvlUsd ?? 0), 0);
   const now = new Date();
   const next7 = pools.filter((p) => {
-    const d = new Date(p.maturity);
+    if (p.maturity == null) return false;
+    const d = new Date(p.maturity as any);
     const days = Math.max(0, Math.ceil((d.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
     return days >= 0 && days <= 7;
   }).length;
@@ -44,7 +45,8 @@ export default function KpiCards() {
       if (tvl <= 0) continue;
       let implied = p.impliedApyPct;
       if (implied == null && p.ptPriceUsd != null) {
-        const days = daysTo(p.maturity);
+        if (p.maturity == null) continue;
+        const days = daysTo(p.maturity as string);
         implied = computeImpliedApy(1, p.ptPriceUsd, Math.max(1, days)) ?? undefined;
       }
       if (implied == null) continue;

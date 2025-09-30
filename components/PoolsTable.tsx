@@ -21,7 +21,7 @@ export default function PoolsTable() {
   const [page, setPage] = useState(1);
   const pageSize = 10;
 
-  const pools = data?.pools ?? [];
+  const pools = useMemo(() => data?.pools ?? [], [data]);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -104,7 +104,7 @@ function Row({ pool }: { pool: Pool }) {
     }, { rootMargin: '200px' });
     obs.observe(node);
     return () => obs.disconnect();
-  }, []);
+  }, [setVisible]);
 
   const { data: history } = useQuery({
     queryKey: ['implied-apy', api.defaults?.baseURL, poolAddress],
@@ -137,7 +137,7 @@ function Row({ pool }: { pool: Pool }) {
         <div className="text-xs text-white/60">{pool.volume24hUsd != null ? formatUsd(pool.volume24hUsd) : '—'}</div>
       </td>
       <td className="px-3 py-2">
-        <div className="text-white/90">{new Date(pool.maturity).toUTCString()}</div>
+        <div className="text-white/90">{pool.maturity != null ? new Date(pool.maturity as any).toUTCString() : '—'}</div>
       </td>
       <td className="px-3 py-2">
         <code className="text-xs">{shortAddr(pool.poolAddress)}</code>

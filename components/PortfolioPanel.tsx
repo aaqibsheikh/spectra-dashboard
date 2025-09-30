@@ -9,8 +9,6 @@ export default function PortfolioPanel() {
   const { walletAddress } = useAppState();
   const api = useApiClient();
 
-  if (!walletAddress) return null;
-
   const { data, isLoading, isError } = useQuery({
     queryKey: ['portfolio', api.defaults?.baseURL, walletAddress],
     queryFn: async () => {
@@ -19,6 +17,8 @@ export default function PortfolioPanel() {
     },
     enabled: !!walletAddress,
   });
+
+  if (!walletAddress) return null;
 
   if (isLoading) return <div className="card p-4 h-40 animate-pulse" />;
   if (isError || !data) return <div className="card p-4">Failed to load portfolio</div>;
