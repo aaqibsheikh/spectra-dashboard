@@ -1,0 +1,21 @@
+{
+  "positions": [
+    {
+      "assetType": "PT",
+      "amount": 123.45,
+      "usdValue": 121.23,
+      "poolAddress": "0x1111111111111111111111111111111111111111",
+      "symbol": "PT-csUSDL",
+      "accruedYieldUsd": 2.11
+    },
+    {
+      "assetType": "YT",
+      "amount": 50,
+      "usdValue": 45.5,
+      "poolAddress": "0x3333333333333333333333333333333333333333",
+      "symbol": "YT-DAI",
+      "accruedYieldUsd": 0.35
+    }
+  ]
+}
+

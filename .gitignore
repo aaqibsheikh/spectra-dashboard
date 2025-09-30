@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.cjs
+
+# Next.js
+.next/
+out/
+
+# Build outputs
+build/
+dist/
+
+# Env files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+.history/
+
+# Misc caches
+.eslintcache
+*.tsbuildinfo
+.turbo/
+.vercel/
+
+# Coverage
+coverage/
+
+# Local data
+*.sqlite
+*.db
+
+# Lockfiles
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lockb

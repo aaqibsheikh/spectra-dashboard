@@ -1,0 +1,35 @@
+{
+  "pools": [
+    {
+      "poolAddress": "0x1111111111111111111111111111111111111111",
+      "symbol": "PT-csUSDL / YT-csUSDL",
+      "network": "mainnet",
+      "ibtAddress": "0x2222222222222222222222222222222222222222",
+      "ibtName": "csUSDL",
+      "ptPriceUsd": 0.985,
+      "ytPriceUsd": 0.045,
+      "ptDiscountPct": 1.5,
+      "impliedApyPct": 6.2,
+      "baseApyPct": 5.1,
+      "tvlUsd": 1200000,
+      "volume24hUsd": 35000,
+      "maturity": "2030-01-15T00:00:00.000Z"
+    },
+    {
+      "poolAddress": "0x3333333333333333333333333333333333333333",
+      "symbol": "PT-DAI / YT-DAI",
+      "network": "arbitrum",
+      "ibtAddress": "0x4444444444444444444444444444444444444444",
+      "ibtName": "iDAI",
+      "ptPriceUsd": 0.975,
+      "ytPriceUsd": 0.055,
+      "ptDiscountPct": 2.5,
+      "impliedApyPct": 7.8,
+      "baseApyPct": 4.2,
+      "tvlUsd": 540000,
+      "volume24hUsd": 12000,
+      "maturity": "2026-05-10T00:00:00.000Z"
+    }
+  ]
+}
+

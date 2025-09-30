@@ -1,0 +1,12 @@
+{
+  "points": [
+    {"timestamp": 1, "value": 3.1},
+    {"timestamp": 2, "value": 3.2},
+    {"timestamp": 3, "value": 3.0},
+    {"timestamp": 4, "value": 3.4},
+    {"timestamp": 5, "value": 3.6},
+    {"timestamp": 6, "value": 3.5},
+    {"timestamp": 7, "value": 3.7}
+  ]
+}
+
