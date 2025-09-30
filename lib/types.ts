@@ -98,10 +98,24 @@ export function normalizePoolsResponse(data: unknown): { pools: Pool[] } {
 
     const baseApy = ibt?.apr?.details?.base ?? ibt?.apr?.total;
 
+    // Map chainId to network name
+    const getNetworkName = (chainId: number | undefined): string | undefined => {
+      if (!chainId) return undefined;
+      const networkMap: Record<number, string> = {
+        1: 'mainnet',
+        8453: 'base',
+        42161: 'arbitrum',
+        10: 'optimism',
+        137: 'polygon',
+        56: 'bsc',
+      };
+      return networkMap[chainId] ?? `chain-${chainId}`;
+    };
+
     const mapped: Pool = {
       poolAddress: (firstPool?.address as string) ?? (item.address as string),
       symbol: item.symbol as string | undefined,
-      network: undefined as any,
+      network: getNetworkName(item.chainId),
       ibtAddress: ibt?.address as string | undefined,
       ibtName: (ibt?.name as string) ?? (ibt?.symbol as string) ?? undefined,
       ptPriceUsd: typeof ptPriceUsd === 'number' ? ptPriceUsd : undefined,
